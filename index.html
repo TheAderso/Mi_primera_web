@@ -119,24 +119,25 @@
                 <div class="live-projects" aria-label="Sitios web publicados">
                     <h3 class="project-group-title">Sitios web</h3>
                     <div class="live-project-grid">
-                        <a class="project-card live-project-card live-project-card-preview" href="https://theaderso.github.io/nuevo-ruedalibre/"
-                            target="_blank" rel="noopener noreferrer" aria-label="Visitar el sitio web de Rueda Libre">
-                            <div class="project-card-top"> 
+                        <a class="project-card live-project-card live-project-card-preview"
+                            href="https://theaderso.github.io/nuevo-ruedalibre/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Visitar el sitio web de Rueda Libre">
+                            <div class="project-card-top">
                                 <span class="project-number">↗</span>
                                 <span class="project-tag">Sitio web</span>
                             </div>
                             <div class="live-project-preview">
                                 <img src="img/Ruedalibre.png" alt="Vista previa del sitio web de Rueda Libre">
                             </div>
-                            <div class="project-card-body">  
+                            <div class="project-card-body">
                                 <p class="project-kicker">Proyecto publicado</p>
                                 <h3>Rueda Libre</h3>
                             </div>
                             <span class="project-arrow" aria-hidden="true">↗</span>
                         </a>
-                        <a class="project-card live-project-card live-project-card-preview" href="https://pixel-perfect-replay-89861.lovable.app"
-                            target="_blank" rel="noopener noreferrer"
-                            aria-label="Visitar Artificial Inteligence - Parche">
+                        <a class="project-card live-project-card live-project-card-preview"
+                            href="https://pixel-perfect-replay-89861.lovable.app" target="_blank"
+                            rel="noopener noreferrer" aria-label="Visitar Artificial Inteligence - Parche">
                             <div class="project-card-top">
                                 <span class="project-number">↗</span>
                                 <span class="project-tag">Sitio web</span>
@@ -155,24 +156,9 @@
 
                 <div class="repository-projects">
                     <h3 class="project-group-title">Repositorios de GitHub</h3>
-                    <div class="project-filters" role="group" aria-label="Filtrar proyectos por categoría">
-                        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">
-                            Todos <span>03</span>
-                        </button>
-                        <button class="filter-button" type="button" data-filter="ia" aria-pressed="false">
-                            IA
-                        </button>
-                        <button class="filter-button" type="button" data-filter="algoritmia" aria-pressed="false">
-                            Algoritmia
-                        </button>
-                        <button class="filter-button" type="button" data-filter="rueda-libre" aria-pressed="false">
-                            Rueda Libre
-                        </button>
-                    </div>
-
-                    <!-- Las tarjetas se muestran u ocultan según la categoría elegida. Cambia cada href por la URL de tu repositorio. -->
-                    <div class="project-grid" id="project-grid">
-                        <a class="project-card project-card-featured" data-category="ia"
+                    <!-- Cambia cada href por la URL de tu repositorio. -->
+                    <div class="project-grid">
+                        <a class="project-card project-card-featured"
                             href="https://github.com/TheAderso/InteligenciaArtificial.git" target="_blank"
                             rel="noopener noreferrer" aria-label="Abrir repositorio de Inteligencia artificial">
                             <div class="project-card-top">
@@ -192,9 +178,8 @@
                             </div>
                             <span class="project-arrow" aria-hidden="true">↗</span>
                         </a>
-                        <a class="project-card" data-category="algoritmia"
-                            href="https://github.com/TheAderso/Algoritmia_1.git" target="_blank" rel="noopener noreferrer"
-                            aria-label="Abrir repositorio de Algoritmia">
+                        <a class="project-card" href="https://github.com/TheAderso/Algoritmia_1.git" target="_blank"
+                            rel="noopener noreferrer" aria-label="Abrir repositorio de Algoritmia">
                             <div class="project-card-top">
                                 <span class="project-number">02</span><span class="project-tag">Algoritmia</span>
                             </div>
@@ -211,7 +196,7 @@
                             </div>
                             <span class="project-arrow" aria-hidden="true">↗</span>
                         </a>
-                        <a class="project-card project-card-wide" data-category="rueda-libre"
+                        <a class="project-card project-card-wide"
                             href="https://github.com/TheAderso/nuevo-ruedalibre.git" target="_blank"
                             rel="noopener noreferrer" aria-label="Abrir repositorio de Rueda Libre">
                             <div class="project-card-top">
@@ -228,9 +213,6 @@
                             <span class="project-arrow" aria-hidden="true">↗</span>
                         </a>
                     </div>
-                    <p class="filter-status" id="filter-status" aria-live="polite">
-                        Mostrando todos los temas.
-                    </p>
                 </div>
             </div>
         </section>
@@ -263,46 +245,6 @@
         <a href="#inicio">Volver arriba ↑</a>
     </footer>
 
-    <!-- Interacción: activa el filtro elegido y anuncia el resultado a lectores de pantalla. -->
-    <script>
-        const filterButtons = document.querySelectorAll(".filter-button");
-        const projectCards = document.querySelectorAll(
-            ".project-card[data-category]",
-        );
-        const filterStatus = document.querySelector("#filter-status");
-
-        filterButtons.forEach((button) => {
-            button.addEventListener("click", () => {
-                const selectedFilter = button.dataset.filter;
-                let visibleCount = 0;
-
-                filterButtons.forEach((filterButton) => {
-                    const isSelected = filterButton === button;
-                    filterButton.classList.toggle("is-active", isSelected);
-                    filterButton.setAttribute(
-                        "aria-pressed",
-                        String(isSelected),
-                    );
-                });
-
-                projectCards.forEach((card) => {
-                    const isVisible =
-                        selectedFilter === "all" ||
-                        card.dataset.category === selectedFilter;
-                    card.hidden = !isVisible;
-                    visibleCount += Number(isVisible);
-                });
-
-                const selectedLabel = button.textContent
-                    .trim()
-                    .replace(/\s+\d+$/, "");
-                filterStatus.textContent =
-                    selectedFilter === "all"
-                        ? "Mostrando todos los temas."
-                        : `Mostrando ${visibleCount} ${visibleCount === 1 ? "resultado" : "resultados"} de ${selectedLabel}.`;
-            });
-        });
-    </script>
 </body>
 
 </html>
